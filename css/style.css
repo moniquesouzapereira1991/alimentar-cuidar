@@ -1,52 +1,41 @@
-/* ========================================
-   Variáveis CSS e Reset
-   ======================================== */
 :root {
-    /* Cores principais - Paleta acolhedora */
     --primary-color: #FF6B35;
     --primary-dark: #E85A2A;
     --primary-light: #FF8A5B;
     --secondary-color: #4A9B5C;
     --secondary-dark: #3D8249;
     --secondary-light: #5FB871;
-    
-    /* Cores neutras */
+
     --bg-light: #FFF8F3;
     --bg-white: #FFFFFF;
     --bg-cream: #FFF5EC;
     --text-dark: #2C3E50;
     --text-gray: #5A6C7D;
     --text-light: #7F8C9A;
-    
-    /* Cores de destaque */
+
     --accent-yellow: #FFD166;
     --accent-green: #06A77D;
     --accent-red: #EF476F;
     --accent-blue: #118AB2;
-    
-    /* Sombras */
+
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
-    
-    /* Transições */
+
     --transition: all 0.3s ease;
-    
-    /* Espaçamentos */
+
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
     --spacing-md: 1.5rem;
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
     --spacing-2xl: 4rem;
-    
-    /* Bordas */
+
     --border-radius: 12px;
     --border-radius-sm: 8px;
     --border-radius-lg: 16px;
 }
 
-/* Reset e Base */
 * {
     margin: 0;
     padding: 0;
@@ -66,7 +55,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Tipografia */
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Merriweather', Georgia, serif;
     line-height: 1.3;
@@ -99,16 +87,12 @@ img {
     display: block;
 }
 
-/* Container */
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 var(--spacing-md);
 }
 
-/* ========================================
-   Header e Navegação
-   ======================================== */
 .header {
     background: var(--bg-white);
     box-shadow: var(--shadow-md);
@@ -183,9 +167,6 @@ img {
     transition: var(--transition);
 }
 
-/* ========================================
-   Hero Section
-   ======================================== */
 .hero {
     position: relative;
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
@@ -288,9 +269,6 @@ img {
     50% { transform: translateY(-20px); }
 }
 
-/* ========================================
-   Sections
-   ======================================== */
 .section {
     padding: var(--spacing-2xl) 0;
 }
@@ -342,7 +320,6 @@ img {
     color: var(--primary-color);
 }
 
-/* Content Boxes */
 .content-box {
     background: var(--bg-white);
     padding: var(--spacing-lg);
@@ -361,9 +338,6 @@ img {
     color: var(--primary-color);
 }
 
-/* ========================================
-   Cards e Grids
-   ======================================== */
 .highlight-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -401,7 +375,6 @@ img {
     margin-bottom: 0;
 }
 
-/* Principles Grid */
 .principles-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -439,7 +412,6 @@ img {
     margin-bottom: 0;
 }
 
-/* Info Box */
 .info-box {
     background: linear-gradient(135deg, var(--accent-yellow), var(--accent-yellow));
     padding: var(--spacing-lg);
@@ -466,9 +438,6 @@ img {
     margin-bottom: 0;
 }
 
-/* ========================================
-   Checklist e Steps
-   ======================================== */
 .checklist {
     background: var(--bg-cream);
     padding: var(--spacing-lg);
@@ -524,7 +493,6 @@ img {
     font-size: 0.95rem;
 }
 
-/* Numbered Steps */
 .numbered-steps {
     background: white;
     padding: var(--spacing-lg);
@@ -571,9 +539,6 @@ img {
     color: var(--primary-color);
 }
 
-/* ========================================
-   Alerts e Boxes
-   ======================================== */
 .highlight-box {
     background: var(--bg-cream);
     padding: var(--spacing-lg);
@@ -663,9 +628,6 @@ img {
     color: var(--secondary-color);
 }
 
-/* ========================================
-   Tables
-   ======================================== */
 .table-section {
     margin-top: var(--spacing-xl);
 }
@@ -754,9 +716,6 @@ img {
     margin-bottom: var(--spacing-md);
 }
 
-/* ========================================
-   Errors Grid
-   ======================================== */
 .errors-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -786,9 +745,6 @@ img {
     font-weight: 500;
 }
 
-/* ========================================
-   Benefits e Tips
-   ======================================== */
 .benefits-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -864,9 +820,6 @@ img {
     font-size: 0.95rem;
 }
 
-/* ========================================
-   Curiosities
-   ======================================== */
 .curiosity-items {
     display: grid;
     gap: var(--spacing-md);
@@ -899,9 +852,6 @@ img {
     color: var(--text-gray);
 }
 
-/* ========================================
-   Recipes
-   ======================================== */
 .recipes-category {
     margin-bottom: var(--spacing-2xl);
 }
@@ -1048,9 +998,6 @@ img {
     font-size: 0.85rem;
 }
 
-/* ========================================
-   Footer
-   ======================================== */
 .footer {
     background: linear-gradient(135deg, var(--text-dark), #1a252f);
     color: white;
@@ -1114,9 +1061,6 @@ img {
     color: var(--accent-red);
 }
 
-/* ========================================
-   Back to Top Button
-   ======================================== */
 .back-to-top {
     position: fixed;
     bottom: 30px;
@@ -1146,9 +1090,6 @@ img {
     transform: translateY(-5px);
 }
 
-/* ========================================
-   Responsive Design
-   ======================================== */
 @media (max-width: 992px) {
     .hero-content {
         grid-template-columns: 1fr;
@@ -1266,9 +1207,6 @@ img {
     }
 }
 
-/* ========================================
-   Utility Classes
-   ======================================== */
 .text-center {
     text-align: center;
 }
@@ -1281,9 +1219,6 @@ img {
 .mb-2 { margin-bottom: var(--spacing-md); }
 .mb-3 { margin-bottom: var(--spacing-lg); }
 
-/* ========================================
-   Animations
-   ======================================== */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -1299,7 +1234,6 @@ img {
     animation: fadeIn 0.6s ease-out;
 }
 
-/* Scroll Animation */
 .scroll-animate {
     opacity: 0;
     transform: translateY(30px);
@@ -1311,7 +1245,6 @@ img {
     transform: translateY(0);
 }
 
-/* Print Styles */
 @media print {
     .header,
     .hero,

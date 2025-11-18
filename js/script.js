@@ -1,22 +1,12 @@
-/**
- * Alimentar é Cuidar - JavaScript Interativo
- * Funcionalidades: Menu Mobile, Navegação Suave, Scroll Animations, Back to Top
- */
-
-// ========================================
-// Menu Mobile Toggle
-// ========================================
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
 
-// Toggle menu mobile
 navToggle.addEventListener('click', () => {
     navMenu.classList.toggle('active');
     navToggle.classList.toggle('active');
 });
 
-// Fechar menu ao clicar em um link
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('active');
@@ -24,7 +14,6 @@ navLinks.forEach(link => {
     });
 });
 
-// Fechar menu ao clicar fora
 document.addEventListener('click', (e) => {
     if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
         navMenu.classList.remove('active');
@@ -32,9 +21,6 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// ========================================
-// Navegação Suave (Smooth Scroll)
-// ========================================
 navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -53,7 +39,6 @@ navLinks.forEach(link => {
     });
 });
 
-// Smooth scroll para os botões hero
 document.querySelectorAll('.hero-buttons a').forEach(button => {
     button.addEventListener('click', (e) => {
         const href = button.getAttribute('href');
@@ -74,9 +59,6 @@ document.querySelectorAll('.hero-buttons a').forEach(button => {
     });
 });
 
-// ========================================
-// Active Link Indicator (Highlight na navegação)
-// ========================================
 const sections = document.querySelectorAll('.section, .hero');
 const observerOptions = {
     threshold: 0.3,
@@ -87,11 +69,9 @@ const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const sectionId = entry.target.getAttribute('id');
-            
-            // Remove active de todos os links
+
             navLinks.forEach(link => link.classList.remove('active-link'));
-            
-            // Adiciona active ao link correspondente
+
             const activeLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
             if (activeLink) {
                 activeLink.classList.add('active-link');
@@ -104,20 +84,15 @@ sections.forEach(section => {
     sectionObserver.observe(section);
 });
 
-// ========================================
-// Back to Top Button
-// ========================================
 const backToTopButton = document.getElementById('backToTop');
 
-// Mostrar/Ocultar botão baseado no scroll
 window.addEventListener('scroll', () => {
     if (window.pageYOffset > 300) {
         backToTopButton.classList.add('visible');
     } else {
         backToTopButton.classList.remove('visible');
     }
-    
-    // Adicionar sombra ao header ao scrollar
+
     const header = document.querySelector('.header');
     if (window.pageYOffset > 50) {
         header.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.15)';
@@ -126,7 +101,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Scroll to top ao clicar
 backToTopButton.addEventListener('click', () => {
     window.scrollTo({
         top: 0,
@@ -134,9 +108,6 @@ backToTopButton.addEventListener('click', () => {
     });
 });
 
-// ========================================
-// Scroll Animations (Fade In ao entrar na viewport)
-// ========================================
 const animateElements = document.querySelectorAll('.content-box, .recipe-card, .highlight-card, .principle-card, .benefit-card, .tip-card, .curiosity-item');
 
 const animateObserverOptions = {
@@ -157,9 +128,6 @@ animateElements.forEach(element => {
     animateObserver.observe(element);
 });
 
-// ========================================
-// Recipe Cards Hover Effect Enhancement
-// ========================================
 const recipeCards = document.querySelectorAll('.recipe-card');
 
 recipeCards.forEach(card => {
@@ -172,9 +140,6 @@ recipeCards.forEach(card => {
     });
 });
 
-// ========================================
-// Table Responsiveness Enhancement
-// ========================================
 function makeTablesResponsive() {
     const tables = document.querySelectorAll('table');
     
@@ -188,12 +153,8 @@ function makeTablesResponsive() {
     });
 }
 
-// Executar ao carregar
 makeTablesResponsive();
 
-// ========================================
-// Print Friendly
-// ========================================
 window.addEventListener('beforeprint', () => {
     // Expandir todos os elementos colapsáveis antes de imprimir
     document.querySelectorAll('.recipe-card').forEach(card => {
@@ -201,10 +162,6 @@ window.addEventListener('beforeprint', () => {
     });
 });
 
-// ========================================
-// Accessibility Improvements
-// ========================================
-// Adicionar indicador de foco visível para navegação por teclado
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
         document.body.classList.add('keyboard-navigation');
@@ -215,7 +172,6 @@ document.addEventListener('mousedown', () => {
     document.body.classList.remove('keyboard-navigation');
 });
 
-// Adicionar estilos para navegação por teclado
 const style = document.createElement('style');
 style.textContent = `
     .keyboard-navigation *:focus {
@@ -231,9 +187,6 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// ========================================
-// Performance: Lazy Loading de Imagens (se houver)
-// ========================================
 if ('IntersectionObserver' in window) {
     const imageObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -251,9 +204,6 @@ if ('IntersectionObserver' in window) {
     });
 }
 
-// ========================================
-// Easter Egg: Confetti no Hero ao clicar no coração
-// ========================================
 const navBrandIcon = document.querySelector('.nav-brand i');
 let clickCount = 0;
 
@@ -261,7 +211,6 @@ navBrandIcon.addEventListener('click', () => {
     clickCount++;
     
     if (clickCount === 3) {
-        // Criar efeito de "amor" visual
         const originalColor = navBrandIcon.style.color;
         
         let colors = ['#FF6B35', '#FF8A5B', '#FFD166', '#EF476F', '#06A77D'];
@@ -280,16 +229,10 @@ navBrandIcon.addEventListener('click', () => {
     }
 });
 
-// ========================================
-// Console Message
-// ========================================
 console.log('%c🍽️ Alimentar é Cuidar', 'font-size: 24px; color: #FF6B35; font-weight: bold;');
 console.log('%c❤️ Transformando carinho em saúde através da alimentação', 'font-size: 14px; color: #4A9B5C;');
 console.log('%cDesenvolvido com amor para as famílias brasileiras 🇧🇷', 'font-size: 12px; color: #666;');
 
-// ========================================
-// Loading Animation (Fade in da página)
-// ========================================
 window.addEventListener('load', () => {
     document.body.style.opacity = '0';
     document.body.style.transition = 'opacity 0.5s ease';
@@ -299,9 +242,6 @@ window.addEventListener('load', () => {
     }, 100);
 });
 
-// ========================================
-// Copy Recipe to Clipboard (Feature adicional)
-// ========================================
 function addCopyButtons() {
     recipeCards.forEach(card => {
         const header = card.querySelector('.recipe-header');
@@ -330,8 +270,7 @@ function addCopyButtons() {
         
         copyBtn.addEventListener('click', async (e) => {
             e.stopPropagation();
-            
-            // Extrair texto da receita
+
             const title = card.querySelector('h4').textContent;
             const ingredients = Array.from(card.querySelectorAll('.ingredients li'))
                 .map(li => `• ${li.textContent}`)
@@ -377,17 +316,12 @@ Receita do projeto "Alimentar é Cuidar"
     });
 }
 
-// Adicionar botões de copiar após o carregamento
 window.addEventListener('load', addCopyButtons);
 
-// ========================================
-// Search/Filter Recipes (Feature adicional)
-// ========================================
 function addRecipeSearch() {
     const recipesSection = document.querySelector('#receitas');
     if (!recipesSection) return;
-    
-    // Criar barra de busca
+
     const searchContainer = document.createElement('div');
     searchContainer.style.cssText = `
         margin-bottom: 2rem;
@@ -442,12 +376,8 @@ function addRecipeSearch() {
     sectionHeader.after(searchContainer);
 }
 
-// Adicionar busca após o carregamento
 window.addEventListener('load', addRecipeSearch);
 
-// ========================================
-// Tooltip para badges e ícones
-// ========================================
 function addTooltips() {
     const badges = document.querySelectorAll('.badge-inclusive');
     
@@ -459,15 +389,10 @@ function addTooltips() {
 
 window.addEventListener('load', addTooltips);
 
-// ========================================
-// Analytics & Tracking (Placeholder)
-// ========================================
 function trackInteraction(category, action, label) {
-    // Placeholder para integração futura com Google Analytics ou similar
     console.log(`[Analytics] ${category} - ${action} - ${label}`);
 }
 
-// Track clicks em receitas
 recipeCards.forEach(card => {
     card.addEventListener('click', () => {
         const recipeName = card.querySelector('h4').textContent;
@@ -475,7 +400,6 @@ recipeCards.forEach(card => {
     });
 });
 
-// Track navigation clicks
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         const sectionName = link.textContent;
@@ -483,12 +407,8 @@ navLinks.forEach(link => {
     });
 });
 
-// ========================================
-// Finalização
-// ========================================
 console.log('%c✅ JavaScript carregado com sucesso!', 'color: #06A77D; font-weight: bold;');
 
-// Export functions for potential testing
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         makeTablesResponsive,
